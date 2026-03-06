@@ -1,298 +1,369 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MBTI心理機能スタックアナライザー</title>
     <meta name="google-site-verification" content="hkc1H33HDTncyLBjSf_RJvuupr70vSYr_LrHKm9gl9M" />
-<style>
-/* ==============================
-   全体レイアウト
-   ============================== */
-body {
-    font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
-    margin: 0;
-    padding: 20px;
-    background-color: #f8fafc; 
-    color: #334155;
-    line-height: 1.6;
-}
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+            margin: 0;
+            padding: 0 20px 20px 20px;
+            background-color: #f8fafc;
+            color: #334155;
+            line-height: 1.6;
+        }
 
-.container {
-    max-width: 550px;
-    width: 100%;
-    margin: 20px auto;
-    background-color: #fff;
-    padding: 30px;
-    border-radius: 16px;
-    box-sizing: border-box;
-    border: 1px solid #e2e8f0;
-}
+        .container {
+            max-width: 550px;
+            width: 100%;
+            margin: 20px auto;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 16px;
+            box-sizing: border-box;
+            border: 1px solid #e2e8f0;
+        }
 
-h1 {
-    color: #1e293b;
-    text-align: center;
-    margin-bottom: 25px;
-    font-size: 1.25em;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-}
+        h1 {
+            color: #1e293b;
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 1.25em;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
 
-/* ==============================
-   前半：スタックアナライザー用
-   ============================== */
-.input-group {
-    margin-bottom: 25px;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-}
+        .input-group {
+            margin-bottom: 25px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
 
-label {
-    font-size: 0.9em;
-    font-weight: 600;
-    color: #64748b;
-}
+        label {
+            font-size: 0.9em;
+            font-weight: 600;
+            color: #64748b;
+        }
 
-input[type="text"] {
-    width: 100%;
-    max-width: 200px;
-    padding: 12px 16px;
-    border: 2px solid #e2e8f0;
-    border-radius: 10px;
-    font-size: 1.1em;
-    text-align: center;
-    transition: all 0.2s;
-    outline: none;
-    background: #fdfdfd;
-}
+        input[type="text"] {
+            width: 100%;
+            max-width: 200px;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1.1em;
+            text-align: center;
+            transition: all 0.2s;
+            outline: none;
+            background: #fdfdfd;
+        }
 
-input[type="text"]:focus {
-    border-color: #4a90e2;
-    background: #fff;
-    box-shadow: 0 0 0 4px rgba(74, 144, 226, 0.1);
-}
+        input[type="text"]:focus {
+            border-color: #4a90e2;
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(74, 144, 226, 0.1);
+        }
 
-#analyzeButton {
-    background-color: #4a90e2;
-    color: white !important;
-    padding: 12px 30px;
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
-    font-size: 1em;
-    font-weight: bold;
-    transition: background-color 0.2s;
-}
+        #analyzeButton {
+            background-color: #4a90e2;
+            color: white !important;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
 
-#analyzeButton:hover {
-    background-color: #357abd;
-}
+        #analyzeButton:hover {
+            background-color: #357abd;
+        }
 
-.result-area {
-    margin-top: 20px;
-    padding: 20px;
-    border-radius: 12px;
-    background-color: #f8fafc;
-    border: 1px dashed #cbd5e1;
-    min-height: 80px;
-}
+        .result-area {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 12px;
+            background-color: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            min-height: 80px;
+        }
 
-.toggle-button {
-    background-color: #f1f5f9; 
-    color: #475569;            
-    padding: 10px 24px;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 0.9em;
-    font-weight: 600;
-    margin-top: 15px;
-    transition: background-color 0.2s ease;
-}
+        .toggle-button {
+            background-color: #f1f5f9;
+            color: #475569;
+            padding: 10px 24px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: 600;
+            margin-top: 15px;
+            transition: background-color 0.2s ease;
+        }
 
-.toggle-button:hover {
-    background-color: #e2e8f0;
-    color: #1e293b;
-    border-color: #cbd5e1;
-}
+        .toggle-button:hover {
+            background-color: #e2e8f0;
+            color: #1e293b;
+            border-color: #cbd5e1;
+        }
 
-/* テーブルデザイン */
-.mbti-functions-table {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-    margin-top: 20px;
-    border-radius: 10px;
-    overflow: hidden;
-    border: 1px solid #e2e8f0;
-}
+        /* テーブルデザイン */
+        .mbti-functions-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
 
-.mbti-functions-table th,
-.mbti-functions-table td {
-    padding: 12px 15px;
-    text-align: center;
-    border-bottom: 1px solid #e2e8f0;
-}
+        .mbti-functions-table th,
+        .mbti-functions-table td {
+            padding: 12px 15px;
+            text-align: center;
+            border-bottom: 1px solid #e2e8f0;
+        }
 
-.mbti-functions-table thead th {
-    background-color: #f1f5f9;
-    color: #475569;
-    font-size: 0.85em;
-    font-weight: 700;
-}
+        .mbti-functions-table thead th {
+            background-color: #f1f5f9;
+            color: #475569;
+            font-size: 0.85em;
+            font-weight: 700;
+        }
 
-.mbti-functions-table tbody td:first-child {
-    background-color: #f8fafc;
-    font-weight: bold;
-    color: #64748b;
-    width: 40%;
-}
+        .mbti-functions-table tbody td:first-child {
+            background-color: #f8fafc;
+            font-weight: bold;
+            color: #64748b;
+            width: 40%;
+        }
 
-.hidden-content {
-    display: none;
-    width: 100%;
-    margin-top: 20px;
-    overflow-x: auto;
-}
-/* ==============================
-   後半：逆算ツール用
-   ============================== */
+        .hidden-content {
+            display: none;
+            width: 100%;
+            margin-top: 20px;
+            overflow-x: auto;
+        }
 
-/* PC表示：4列グリッド、左→右 内向/外向 */
-.functions-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-    margin-bottom: 30px;
-    grid-template-areas:
-        "ni ne si se"
-        "ti te fi fe";
-}
+        /* PC表示：4列グリッド、左→右 内向/外向 */
+        .functions-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 30px;
+            grid-template-areas:
+                "ni ne si se"
+                "ti te fi fe";
+        }
 
-/* 各ボタンにグリッドエリアを割り当て */
-.function-btn[data-function="Ni"] { grid-area: ni; }
-.function-btn[data-function="Ne"] { grid-area: ne; }
-.function-btn[data-function="Si"] { grid-area: si; }
-.function-btn[data-function="Se"] { grid-area: se; }
-.function-btn[data-function="Ti"] { grid-area: ti; }
-.function-btn[data-function="Te"] { grid-area: te; }
-.function-btn[data-function="Fi"] { grid-area: fi; }
-.function-btn[data-function="Fe"] { grid-area: fe; }
+        /* 各ボタンにグリッドエリアを割り当て */
+        .function-btn[data-function="Ni"] {
+            grid-area: ni;
+        }
 
-/* スマホ表示：2列でも左＝内向、右＝外向を保持 */
-@media (max-width: 480px) {
-    .functions-grid {
-        grid-template-columns: repeat(2, 1fr);
-        grid-template-areas:
-            "ni ne"
-            "si se"
-            "ti te"
-            "fi fe";
-    }
-}
+        .function-btn[data-function="Ne"] {
+            grid-area: ne;
+        }
 
-.function-btn {
-    padding: 12px 0;
-    font-size: 0.95em;
-    border-radius: 10px;
-    border: 1px solid #e2e8f0;
-    background: #fff;
-    cursor: pointer;
-    color: #475569;
-    font-weight: 600;
-    text-align: center;
-    transition: none; /* hoverやshadowなし */
-}
+        .function-btn[data-function="Si"] {
+            grid-area: si;
+        }
 
-.function-btn:hover:not(.disabled):not(.active) {
-    background: #fdfdfd; /* ペタッと感 */
-    border-color: #e2e8f0;
-}
+        .function-btn[data-function="Se"] {
+            grid-area: se;
+        }
 
-.function-btn.active {
-    background: #4a90e2 !important;
-    color: white !important;
-    border-color: #4a90e2 !important;
-}
+        .function-btn[data-function="Ti"] {
+            grid-area: ti;
+        }
 
-.function-btn.disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-    pointer-events: none;
-    background: #f1f5f9 !important;
-}
+        .function-btn[data-function="Te"] {
+            grid-area: te;
+        }
 
-.function-roles {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-    margin-bottom: 30px;
-}
+        .function-btn[data-function="Fi"] {
+            grid-area: fi;
+        }
 
-.role {
-    padding: 12px 16px;
-    border: 1px solid #f1f5f9;
-    border-radius: 12px;
-    background: #f8fafc;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
-}
+        .function-btn[data-function="Fe"] {
+            grid-area: fe;
+        }
 
-.role.gray {
-    background: #f1f5f9;
-    border-color: #e2e8f0;
-}
+        /* スマホ表示：2列でも左＝内向、右＝外向を保持 */
+        @media (max-width: 480px) {
+            .functions-grid {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-areas:
+                    "ni ne"
+                    "si se"
+                    "ti te"
+                    "fi fe";
+            }
+        }
 
-.role.gray .role-value {
-    color: #94a3b8;
-}
+        .function-btn {
+            padding: 12px 0;
+            font-size: 0.95em;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            background: #fff;
+            cursor: pointer;
+            color: #475569;
+            font-weight: 600;
+            text-align: center;
+            transition: none;
+            /* hoverやshadowなし */
+        }
 
-.role-label {
-    font-size: 0.7em;
-    color: #94a3b8;
-    font-weight: 700;
-}
+        .function-btn:hover:not(.disabled):not(.active) {
+            background: #fdfdfd;
+            /* ペタッと感 */
+            border-color: #e2e8f0;
+        }
 
-.role-label.clickable {
-    color: #4a90e2;
-    border-bottom: 1.5px dashed #4a90e2;
-}
+        .function-btn.active {
+            background: #4a90e2 !important;
+            color: white !important;
+            border-color: #4a90e2 !important;
+        }
 
-.role-value {
-    font-size: 1.3em;
-    font-weight: 800;
-    color: #1e293b;
-}
+        .function-btn.disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            pointer-events: none;
+            background: #f1f5f9 !important;
+        }
 
-.reverse-result {
-    padding: 24px;
-    background: linear-gradient(135deg, #f0f7ff 0%, #e0efff 100%);
-    border-radius: 16px;
-    text-align: center;
-}
+        .function-roles {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 30px;
+        }
 
-#reverseMbti {
-    display: block;
-    font-size: 2.2em;
-    color: #2563eb;
-    margin-top: 5px;
-    font-weight: 900;
-    letter-spacing: 2px;
-}
+        .role {
+            padding: 12px 16px;
+            border: 1px solid #f1f5f9;
+            border-radius: 12px;
+            background: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 4px;
+        }
 
-/* モバイル調整：役割表示も1列 */
-@media (max-width: 480px) {
-    .function-roles {
-        grid-template-columns: 1fr;
-    }
-}
-</style>
+        .role.gray {
+            background: #f1f5f9;
+            border-color: #e2e8f0;
+        }
+
+        .role.gray .role-value {
+            color: #94a3b8;
+        }
+
+        .role-label {
+            font-size: 0.7em;
+            color: #94a3b8;
+            font-weight: 700;
+        }
+
+        .role-label.clickable {
+            color: #4a90e2;
+            border-bottom: 1.5px dashed #4a90e2;
+        }
+
+        .role-value {
+            font-size: 1.3em;
+            font-weight: 800;
+            color: #1e293b;
+        }
+
+        .reverse-result {
+            padding: 24px;
+            background: linear-gradient(135deg, #f0f7ff 0%, #e0efff 100%);
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        #reverseMbti {
+            display: block;
+            font-size: 2.2em;
+            color: #2563eb;
+            margin-top: 5px;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
+        /* モバイル調整：役割表示も1列 */
+        @media (max-width: 480px) {
+            .function-roles {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        table.siryou {
+            max-width: 550px;
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 20px auto;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            background-color: #fff
+        }
+
+        table.siryou th,
+        table.siryou td {
+            padding: 12px 14px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+            font-size: .9em;
+            line-height: 1.5
+        }
+
+        table.siryou thead th {
+            background-color: #f1f5f9;
+            color: #475569;
+            font-weight: 700;
+            text-align: center
+        }
+
+        table.siryou tbody tr:nth-child(even) {
+            background-color: #f8fafc
+        }
+
+        table.siryou tbody tr:last-child td {
+            border-bottom: none
+        }
+
+        table.siryou td:first-child {
+            font-weight: 700;
+            color: #475569;
+            text-align: center;
+            width: 2.5rem
+        }
+
+        table.siryou td:nth-child(2),
+        table.siryou th:nth-child(2) {
+            min-width: 2rem;
+        }
+
+        table.siryou td:nth-child(3),
+        table.siryou th:nth-child(3) {
+            width: 2.5rem;
+        }
+    </style>
 </head>
+
 <body>
     <div class="container">
         <h1>MBTI心理機能スタックアナライザー</h1>
@@ -307,7 +378,6 @@ input[type="text"]:focus {
             <p></p>
         </div>
     </div>
-    <br>
     <div class="container reverse-container">
         <h1>心理機能からMBTIを逆算する</h1>
 
@@ -352,13 +422,76 @@ input[type="text"]:focus {
             <p>推定MBTI：<span id="reverseMbti"></span></p>
         </div>
     </div>
-    <p style="font-size: 0.8em; color: #666; margin-top: 30px; text-align: center;">
+    <table class="siryou">
+        <thead>
+            <tr>
+                <th>機能</th>
+                <th>名称</th>
+                <th>種類</th>
+                <th>主な特徴・説明</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Ni</strong></td>
+                <td>内向的直観</td>
+                <td>知覚</td>
+                <td>物事の本質・パターン・未来の可能性を洞察する。抽象的な意味や「一本のストーリー」を見抜く。ひらめきが深く、結論が突然降りてくることが多い。</td>
+            </tr>
+            <tr>
+                <td><strong>Ne</strong></td>
+                <td>外向的直観</td>
+                <td>知覚</td>
+                <td>多様な可能性・アイデアを広げる。発想が豊かで、関連性のないものを結びつけるのが得意。未来の選択肢を探り続ける探索型の直観。</td>
+            </tr>
+            <tr>
+                <td><strong>Si</strong></td>
+                <td>内向的感覚</td>
+                <td>知覚</td>
+                <td>過去の経験・記憶・身体感覚を参照して世界を理解する。安定性・慣れ・伝統を重視し、細部を正確に把握する。安心感を求める傾向がある。</td>
+            </tr>
+            <tr>
+                <td><strong>Se</strong></td>
+                <td>外向的感覚</td>
+                <td>知覚</td>
+                <td>現在の状況・五感の情報をダイレクトに捉える。行動力があり、瞬間的な判断が得意。刺激・体験・リアルな世界との接触を好む。</td>
+            </tr>
+            <tr>
+                <td><strong>Ti</strong></td>
+                <td>内向的思考</td>
+                <td>判断</td>
+                <td>内的な論理体系・整合性を重視する。概念を分解し、仕組みを理解しようとする。正確さ・一貫性を求め、独自の論理基準で判断する。</td>
+            </tr>
+            <tr>
+                <td><strong>Te</strong></td>
+                <td>外向的思考</td>
+                <td>判断</td>
+                <td>目的達成・効率・外的な論理を重視する。計画立案や意思決定が得意で、結果を出すために行動を組織化する。客観的なデータを好む。</td>
+            </tr>
+            <tr>
+                <td><strong>Fi</strong></td>
+                <td>内向的感情</td>
+                <td>判断</td>
+                <td>個人の価値観・内的な善悪基準に基づいて判断する。外部よりも「自分の心の声」を重視し、真摯さ・誠実さを大切にする。感情は深いが外に出にくい。</td>
+            </tr>
+            <tr>
+                <td><strong>Fe</strong></td>
+                <td>外向的感情</td>
+                <td>判断</td>
+                <td>周囲の感情・人間関係の調和を重視する。場の空気を読み、他者のニーズに合わせて行動する。共感や協調を通じて環境を整える。</td>
+            </tr>
+        </tbody>
+    </table>
+    <p style="font-size: 0.8em; color: #666; text-align: center;">
         このツールは、MBTIの概念に基づいています。
         <br>MBTIは、専門家との対話を通じて「自分にとって最も腑に落ちる(Best-Fit)タイプ」を探し出す心理検査です。
         <br>ウェブ上の一般的な簡易診断とは異なること、ご承知おきください。
-  	    <br><a href="https://njump.me/nevent1qgs2r8924pqywg2cgar0krshfnuhr22wpagm4t6vf6xxu4863zv9atcqyzq9f5ndsvdze8x38sjzvvju5w4wu0tw7ktnnw32w6psysterht4s0wkn7v" target="_blank" style="color: #666; text-decoration: underline;">変換ルール解説ページ(by ompomz)</a>
+        <br><a
+            href="https://njump.me/nevent1qgs2r8924pqywg2cgar0krshfnuhr22wpagm4t6vf6xxu4863zv9atcqyzq9f5ndsvdze8x38sjzvvju5w4wu0tw7ktnnw32w6psysterht4s0wkn7v"
+            target="_blank" style="color: #666; text-decoration: underline;">変換ルール解説ページ(by ompomz)</a>
     </p>
     <script src="script.js"></script>
     <script src="reverse.js"></script>
 </body>
+
 </html>
